@@ -593,3 +593,14 @@ The exact version to be demonstrated (`52f9327`) was cloned from GitHub into an 
 
 Write the final project report (PDF) from the Week 8 chapter plan; add the peer installation and user-test results; refresh the online demo data shortly before the demonstration (live classes end on 1 December).
 
+## Final Graduation Project Report
+
+**Date:** 6 December 2026
+
+The instructor asked for a complete graduation project report and a short demonstration (no formal presentation) explaining what was developed, the methods and technologies, the challenges and the remaining limitations.
+
+- **Report:** `docs/reports/graduation-project-report.pdf` (and `.docx`), 31 pages: abstract; introduction (problem, users, objectives O1–O5, scope); background and related work with checked references; requirements with final status; methodology and architecture; implementation with all development-stage records and commit links; testing and validation (T01–T18, role check, failures and corrections, reproducibility, final audit, user testing not carried out); measured results; limitations; conclusion with the objectives evaluated; future work; references; appendices. 15 figures and 18 tables, numbered and referenced; contents page with page numbers (two-pass build, `docs/reports/generator/build-final.js`).
+- **ER diagram corrected:** the migration of 22 October (`CheckIn.partnerGymId` – where a visit happened) was missing from `docs/diagrams/er-diagram.md`, and the PartnerGym box lacked `district` and `phone`. Both fixed from `schema.prisma`; the report uses a new image rendered from the corrected diagram.
+- **Demonstration guide:** `docs/final/demo-talking-points.md` – the four points of the instructor's announcement, with the live use case between them.
+- **Honest gaps:** no user tests or peer installation were carried out; the report says so and lists usability as not tested.
+

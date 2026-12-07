@@ -293,7 +293,7 @@ gymflow/
 
 **Yousif Al-Samrre** – design, implementation, testing and documentation of the whole system. Graduation project, Software Engineering, Altınbaş University. Supervisor: Dr. F. Kuzey Edes Huyal.
 
-The development history is in [docs/development-log.md](docs/development-log.md); weekly reports are in [docs/reports/](docs/reports/).
+**Final graduation project report:** [docs/reports/graduation-project-report.pdf](docs/reports/graduation-project-report.pdf) (also as [Word](docs/reports/graduation-project-report.docx)). The development history is in [docs/development-log.md](docs/development-log.md); weekly reports are in [docs/reports/](docs/reports/).
 
 ## References
 
