@@ -3,9 +3,9 @@
 The diagrams use [Mermaid](https://mermaid.js.org/) and render automatically on GitHub and in VS Code's Markdown preview.
 The source of truth is [`server/prisma/schema.prisma`](../../server/prisma/schema.prisma); database rules that Prisma cannot express (CHECK constraints) are in the hand-written migrations.
 
-## Current schema (after Week 5)
+## Current schema (final, 18 migrations)
 
-15 tables. Week 5 added `CHECK_IN`, `BODY_CHECK_IN`, `PARTNER_GYM`, `EXERCISE`, `WORKOUT_PLAN`, `WORKOUT_DAY`, `WORKOUT_PLAN_EXERCISE`, `WORKOUT_LOG`, `WORKOUT_SET` and `PAYMENT`, and new columns on `USER`, `MEMBERSHIP_PLAN`, `MEMBERSHIP`, `GYM_CLASS` and `BOOKING`.
+15 tables. Week 5 added `CHECK_IN`, `BODY_CHECK_IN`, `PARTNER_GYM`, `EXERCISE`, `WORKOUT_PLAN`, `WORKOUT_DAY`, `WORKOUT_PLAN_EXERCISE`, `WORKOUT_LOG`, `WORKOUT_SET` and `PAYMENT`, and new columns on `USER`, `MEMBERSHIP_PLAN`, `MEMBERSHIP`, `GYM_CLASS` and `BOOKING`. Week 6 added `CHECK_IN.partnerGymId` (migration `20261022200000_add_check_in_location`): where a visit happened.
 
 ```mermaid
 erDiagram
@@ -21,6 +21,7 @@ erDiagram
     USER ||--o{ BOOKING : "books (member)"
     USER ||--o{ CHECK_IN : "visits (member)"
     USER |o--o{ CHECK_IN : "records (staff)"
+    PARTNER_GYM |o--o{ CHECK_IN : "visited at"
     USER ||--o{ BODY_CHECK_IN : "measures"
     USER ||--o{ WORKOUT_PLAN : "follows (member)"
     USER |o--o{ WORKOUT_PLAN : "writes (trainer/admin)"
@@ -106,6 +107,7 @@ erDiagram
         timestamptz checkedInAt
         CheckInMethod method "QR | MANUAL"
         int checkedInById FK
+        int partnerGymId FK "empty = our gym"
     }
     BODY_CHECK_IN {
         int id PK
@@ -120,6 +122,8 @@ erDiagram
         int id PK
         string name UK
         string address
+        string district
+        string phone "optional"
         decimal latitude
         decimal longitude
         json hours
@@ -267,6 +271,7 @@ The membership **status** (active, expiring soon, expired, upcoming, none) is **
 | `checkedInAt` | timestamptz | exact moment |
 | `method` | enum `CheckInMethod` | `QR` (scanned) or `MANUAL` (member number typed) |
 | `checkedInById` | integer | foreign key → User, the staff member (`SET NULL`) |
+| `partnerGymId` | integer | foreign key → PartnerGym (`SET NULL`), indexed; empty = our own gym, otherwise the partner gym where the visit happened (Premium members only). If a partner gym is deleted, its visits stay in the history |
 
 Loyalty points are **not stored**: they are calculated from check-ins and missed classes (10 per visit, −10 per missed class, never below 0).
 

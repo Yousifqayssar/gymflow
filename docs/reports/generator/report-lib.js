@@ -140,15 +140,21 @@ function fig(file, widthIn, caption) {
   ];
 }
 
-function coverPage({ week, stage, date, status }) {
+// Weekly reports: coverPage({ week, stage, date, status }).
+// Final report: coverPage({ title, stage, date, status, infoRows }) – `title` replaces "Weekly Progress
+// Report – Week N" and `infoRows` ([label, value] pairs) replaces the weekly information table.
+function coverPage({ week, stage, date, status, title, infoRows }) {
+  const rowsData = infoRows
+    ? [['Report information', ''], ...infoRows]
+    : [
+      ['Report information', ''], ['Student name', ''], ['Student number', ''], ['Supervisor', ''],
+      ['Week', `Week ${week} of 9`], ['Stage', stage], ['Report date', date], ['Status', status],
+    ];
   const info = new Table({
     width: { size: 7000, type: WidthType.DXA },
     columnWidths: [2800, 4200],
     alignment: AlignmentType.CENTER,
-    rows: [
-      ['Report information', ''], ['Student name', ''], ['Student number', ''], ['Supervisor', ''],
-      ['Week', `Week ${week} of 9`], ['Stage', stage], ['Report date', date], ['Status', status],
-    ].map((cells, r) => new TableRow({
+    rows: rowsData.map((cells, r) => new TableRow({
       tableHeader: r === 0,
       cantSplit: true,
       children: cells.map((text, c) => cell(text, c === 0 ? 2800 : 4200, { header: r === 0, fill: r % 2 === 0 ? ZEBRA : 'FFFFFF', bold: c === 0 })),
@@ -164,7 +170,9 @@ function coverPage({ week, stage, date, status }) {
       alignment: AlignmentType.CENTER,
       spacing: { after: 700 },
       border: { top: { style: BorderStyle.SINGLE, size: 8, color: BLUE, space: 12 }, bottom: { style: BorderStyle.SINGLE, size: 8, color: BLUE, space: 12 } },
-      children: [run(`Weekly Progress Report – Week ${week}`, { bold: true, color: NAVY, size: 34 }), run('   |   ', { color: BLUE, size: 24 }), run(stage, { color: BLUE, size: 24 })],
+      children: title
+        ? [run(title, { bold: true, color: NAVY, size: 34 })]
+        : [run(`Weekly Progress Report – Week ${week}`, { bold: true, color: NAVY, size: 34 }), run('   |   ', { color: BLUE, size: 24 }), run(stage, { color: BLUE, size: 24 })],
     }),
     info,
     new Paragraph({ children: [new PageBreak()] }),
@@ -172,6 +180,17 @@ function coverPage({ week, stage, date, status }) {
 }
 
 const smallGrey = { font: FONT, size: 18, color: GREY };
+
+// A contents page: entries [{ text, level, page }]; the page numbers are filled in by a second build
+// pass after the first PDF shows where each heading landed.
+function contents(entries) {
+  return entries.map(({ text, level, page }) => new Paragraph({
+    tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_W, leader: 'dot' }],
+    spacing: { after: level === 1 ? 60 : 20, before: level === 1 ? 100 : 0 },
+    indent: { left: level === 1 ? 0 : 400 },
+    children: [run(text, { bold: level === 1, size: level === 1 ? 22 : 20 }), run(`\t${page ?? ''}`, { size: level === 1 ? 22 : 20 })],
+  }));
+}
 
 function buildDocument({ headerText, title, children }) {
   return new Document({
@@ -221,4 +240,4 @@ async function writeDocument(doc, out) {
   console.log(`written ${out} (${figure} figures)`);
 }
 
-module.exports = { run, rich, p, lead, why, note, h1, h2, bullets, list, table, sheet, gap, code, fig, cell, coverPage, buildDocument, writeDocument, NAVY, BLUE, GREY, CONTENT_W };
+module.exports = { run, rich, p, lead, why, note, h1, h2, bullets, list, table, sheet, gap, code, fig, cell, coverPage, contents, buildDocument, writeDocument, NAVY, BLUE, GREY, CONTENT_W };

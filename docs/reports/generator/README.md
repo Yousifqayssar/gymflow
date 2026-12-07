@@ -9,6 +9,7 @@ Scripts that build the weekly Word reports in the same format as Weeks 1–7.
 | `build-week7.js` | Builds the Week 7 report (Reproducibility, Installation and Integration) from `../evidence/week-07-fresh-install.json` (copy it next to the script) |
 | `build-week8.js` | Builds the Week 8 report (Report completion and GitHub portfolio); images: the architecture diagram and the final screenshots in `img/` |
 | `build-week9.js` | Builds the Week 9 report (Final demonstration and career presentation) from `../evidence/week-09-final-audit.json` (copy it next to the script) |
+| `build-final.js` | Builds the final Graduation Project Report in a plain academic layout (`final-lib.js`: Times New Roman, black text, simple tables). Two passes: build, convert to PDF, find the page of every heading (`toc-pages.json`), build again with the page numbers in the contents: `node build-final.js graduation-project-report.docx toc-pages.json`. Reads the evidence files from `../evidence` (or `GF_EVIDENCE`), `retest.json` from this folder and the figures from `img/` (or `GF_IMG`) |
 | `evidence.mjs` | Runs the documented test cases T01–T18 against the app and records the real results |
 | `retest.json` | Results of the automated suites and retests used in the Week 6 report |
 
